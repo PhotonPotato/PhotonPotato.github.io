@@ -7,7 +7,16 @@ const order = document.querySelectorAll(".reorder-for-screen-size");
 
 //For Portfolio Section
 const portfolioGrid = document.querySelector(".portfolio-grid-container");
-const minPortfolioItemWidth = 450;
+const minPortfolioItemWidth = 390;
+
+//Hamburger menu button controls
+const hamburgerMenuButton = document.querySelector(".hamburger-menu-button");
+const hamburgerMenuBars = document.querySelector(".bar");
+
+const hamburgerMenu = document.querySelector(".hamburger-menu");
+
+hamburgerMenuButton.addEventListener("mouseover", onMouseOnHamburgerMenu);
+hamburgerMenuButton.addEventListener("mouseout", onMouseOffHamburgerMenu);
 
 window.addEventListener('scroll', () =>{
     let scroll = window.pageYOffset;
@@ -83,4 +92,30 @@ function updatePortfolioGrid(){
 
     //Set the grid column template to what we just defined
     portfolioGrid.style.gridTemplateColumns = gridColumnTemplate;
+}
+
+function onMouseOnHamburgerMenu(){
+    console.log("ham pressed");
+
+    hamburgerMenuButton.style.width = "6rem";
+
+    hamburgerMenuButton.style.height = "10rem";
+
+    //Now fade out the bars
+    hamburgerMenuBars.style.opacity = "0";
+
+    //Fade in the menu items
+    hamburgerMenu.style.opacity = "1";
+}
+
+function onMouseOffHamburgerMenu(){
+    hamburgerMenuButton.style.width = "2rem";
+
+    hamburgerMenuButton.style.height = "1.5rem";
+
+    //Fade back the bars
+    hamburgerMenuBars.style.opacity = "1";
+
+    //Fade out the menu items
+    hamburgerMenu.style.opacity = "0";
 }
