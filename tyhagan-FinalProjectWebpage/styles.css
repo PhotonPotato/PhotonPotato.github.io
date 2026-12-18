@@ -1,10 +1,139 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
-
 * {
     box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: 'Montserrat', sans-serif;
+}
 
-    background: transparent;
+body {
+    margin: 0;
+    background-color: #f7f8f4;
+    color: #242b2a;
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.site-header {
+    background-color: #273b3a;
+    color: #f2f3e9;
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    font-size: .85rem;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+}
+
+nav a {
+    color: #e3eae3;
+    text-decoration: none;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+a { color: #91432f; }
+
+.intro { padding-top: 65px; }
+
+.eyebrow {
+    color: #a54f36;
+    font-size: .75rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+h1, h2, h3 { line-height: 1.2; }
+h1 { font-size: 4rem; margin: 0; }
+h2 { font-size: 2.4rem; margin: 0 0 22px; }
+h3 { font-size: 1.3rem; margin-top: 36px; }
+
+.byline { color: #5e6966; }
+.lead { max-width: 760px; font-size: 1.2rem; }
+p { max-width: 850px; }
+
+figure { margin: 26px 0; }
+figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+figcaption {
+    color: #5e6966;
+    font-size: .85rem;
+    line-height: 1.45;
+    margin-top: 8px;
+}
+
+.section {
+    padding: 58px 0;
+    border-bottom: 1px solid #dce1db;
+}
+
+.tech-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 35px;
+    padding-left: 20px;
+}
+
+.tech-list li::marker { color: #a54f36; }
+
+/* The side by sides and the tree LoD photos */
+.gallery {
+    display: grid;
+    gap: 20px;
+    margin: 25px 0;
+}
+.gallery figure { margin: 0; }
+.gallery.two { grid-template-columns: 1fr 1fr; }
+.gallery.four { grid-template-columns: repeat(4, 1fr); }
+.gallery img { aspect-ratio: 1.59; object-fit: cover; }
+.compact { margin-top: 35px; }
+.medium-image { max-width: 720px; }
+
+summary { color: #91432f; cursor: pointer; font-weight: bold; }
+details { margin-top: 30px; }
+.code-image { max-width: 600px; }
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 30px;
+    padding: 24px;
+    background-color: #e9eee8;
+    border-radius: 4px;
+}
+.controls strong, .controls span { display: block; }
+.controls span { color: #5e6966; font-size: .9rem; margin-top: 5px; }
+
+.references li { margin-bottom: 10px; }
+footer { color: #5e6966; font-size: .85rem; padding: 30px 0 45px; }
+
+@media (max-width: 700px) {
+    .header-inner { align-items: flex-start; flex-direction: column; gap: 15px; }
+    .intro { padding-top: 42px; }
+    h1 { font-size: 2.5rem; }
+    h2 { font-size: 1.8rem; }
+    .section { padding: 42px 0; }
+    .tech-list, .gallery.two, .controls { grid-template-columns: 1fr; }
+    .gallery.four { grid-template-columns: repeat(2, 1fr); }
 }
