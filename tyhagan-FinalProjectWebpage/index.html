@@ -10,7 +10,7 @@
 <header class="site-header">
   <div class="container header-inner">
     <span>CSC 4710 · Final Project</span>
-    <nav aria-label="Page sections"><a href="#terrain">Terrain</a><a href="#fog">Fog</a><a href="#trees">Trees</a><a href="#interaction">Interaction</a><a href="#references">References</a></nav>
+    <nav><a href="#terrain">Terrain</a><a href="#fog">Fog</a><a href="#trees">Trees</a><a href="#interaction">Interaction</a><a href="#references">References</a></nav>
   </div>
 </header>
 <main class="container">
@@ -19,11 +19,11 @@
     <h1>Procedural Terrain Explorer</h1>
     <p class="byline">Ty Hagan · CSC 4710</p>
     <p class="lead">A first person exploration demo with procedural terrain, swaying trees, and some really cool gradient fog.</p>
-    <figure class="hero"><img src="resources/BeautyShot.png" alt="A view across a mountainous landscape with trees and a glowing sunset"><figcaption>The finished scene</figcaption></figure>
+    <figure class="hero"><img src="resources/BeautyShot.png"><figcaption>The finished scene</figcaption></figure>
   </section>
 
   <section class="section" id="technologies">
-    <p class="eyebrow">Project overview</p><h2>Graphics technologies</h2>
+    <h2>Graphics Technologies</h2>
     <ul class="tech-list">
       <li>Runtime terrain mesh generation with ridged Perlin noise</li>
       <li>Procedural tree groves and slope-based terrain coloring</li>
@@ -35,40 +35,44 @@
   </section>
 
   <section class="section" id="terrain">
-    <p class="eyebrow">01 / Terrain</p><h2>Procedural terrain</h2>
+    <h2>Procedural Terrain</h2>
     <p>The mesh is built at runtime as a subdivided grid. Its scale sets the number of vertices on the x and z axes. Each vertex samples ridged Perlin noise for its y position, so the terrain is different each time.</p>
     <p>The terrain is colored by steepness using the dot product of the surface normal and the up vector. A seperate noise function picks tree grove centers, then trees are placed around them at the terrain height.</p>
-    <div class="gallery two"><figure><img src="resources/WireFrame.png" alt="Wireframe view of the terrain mesh"><figcaption>Terrain geometry</figcaption></figure><figure><img src="resources/WireFrameOriginalWFullRendering.png" alt="The same mountainous terrain with full rendering"><figcaption>Fully renderd</figcaption></figure></div>
+    <div class="gallery two"><figure><img src="resources/WireFrame.png"><figcaption>Terrain geometry</figcaption></figure><figure><img src="resources/WireFrameOriginalWFullRendering.png"><figcaption>Fully renderd</figcaption></figure></div>
   </section>
 
   <section class="section" id="fog">
-    <p class="eyebrow">02 / Fog</p><h2>Lighting &amp; gradient fog</h2>
+    <h2>Lighting & Gradient Fog</h2>
     <p>The scene uses Blinn-Phong lighting, a skybox, and gradient fog. Firewatch was a big inspiration for the fog colors.</p>
     <p>I built a gradient defining and sampling system from scratch that supports up to 16 colors. The fragment shader samples the gradient using the pixel's distance from the eye, then blends the fog in on an exponential curve.</p>
-    <figure><img src="resources/FogAndTerrainShot.png" alt="Mountain ridges fading into warm yellow and orange fog"><figcaption>Fog and terrain</figcaption></figure>
-    <div class="gallery two compact"><figure><img src="resources/firewatchExampleFogIllustrator.jpg" alt="Firewatch-inspired landscape illustrations in several color palettes" loading="lazy"><figcaption><em>Firewatch</em> color inspiration</figcaption></figure><figure><img src="resources/firewatchExampleFogInGame.webp" alt="A forest scene from Firewatch with warm atmospheric fog" loading="lazy"><figcaption><em>Firewatch</em> in game</figcaption></figure></div>
-    <details><summary>See the gradient helper code</summary><figure class="code-image"><img src="resources/GradientCode.png" alt="Screenshot of the GLSL gradient structure and sampling function" loading="lazy"><figcaption>Gradient sampleing code</figcaption></figure></details>
+    <figure><img src="resources/FogAndTerrainShot.png"><figcaption>Fog and terrain</figcaption></figure>
+    <div class="gallery two compact"><figure><img src="resources/firewatchExampleFogIllustrator.jpg"><figcaption><em>Firewatch</em> color inspiration</figcaption></figure><figure><img src="resources/firewatchExampleFogInGame.webp"><figcaption><em>Firewatch</em> in game</figcaption></figure></div>
+    <details><summary>See the gradient helper code</summary><figure class="code-image"><img src="resources/GradientCode.png"><figcaption>Gradient sampleing code</figcaption></figure></details>
   </section>
 
   <section class="section" id="trees">
-    <p class="eyebrow">03 / Trees</p><h2>Hierarchical trees</h2>
+    <h2>Hierarchical Trees</h2>
     <p>Trees have stacked trunk segments that inherit each others transforms. The trunk and branches sway over time. Each tree has a randomized number of branch rings, made from curved textured planes so I could use less planes for the leaves.</p>
-    <figure><img src="resources/DecentTreeShot.png" alt="A grove of textured birch trees on the terrain" loading="lazy"><figcaption>Trees in a grove</figcaption></figure>
-    <h3>Tree optimizations</h3>
+    <figure><img src="resources/DecentTreeShot.png"><figcaption>Trees in a grove</figcaption></figure>
+    <h3>Tree Optimizations</h3>
     <p>Trees past the render distance arent drawn. Closer trees draw more branches, and farther trees draw fewer branches and rings. The remaining branches stay in the same positions between LODs.</p>
-    <div class="gallery four"><figure><img src="resources/TreesClose.png" alt="Trees viewed from close range" loading="lazy"><figcaption>Close</figcaption></figure><figure><img src="resources/TreesHigh.png" alt="Trees viewed between close and middle distance" loading="lazy"><figcaption>Less close</figcaption></figure><figure><img src="resources/TreesMid.png" alt="Trees viewed from a middle distance" loading="lazy"><figcaption>Middle</figcaption></figure><figure><img src="resources/TreesFar.png" alt="Trees viewed from farther away" loading="lazy"><figcaption>Far</figcaption></figure></div>
-    <p>My “fo-frustum” culling uses the dot product of the camera forward vector and the direction to a tree to skip trees outside the view. Its a pretty rough approximation. Trees can disappear at some wide angles, but I kept it because I think its a fun way to see the optimization working.</p>
-    <figure class="medium-image"><img src="resources/mediumLOD.png" alt="Distant trees and mountain peaks fading into the fog" loading="lazy"><figcaption>Trees in the fog</figcaption></figure>
+    <div class="gallery four"><figure><img src="resources/TreesClose.png"><figcaption>Close</figcaption></figure><figure><img src="resources/TreesHigh.png"><figcaption>Less close</figcaption></figure><figure><img src="resources/TreesMid.png"><figcaption>Middle</figcaption></figure><figure><img src="resources/TreesFar.png"><figcaption>Far</figcaption></figure></div>
+    <p>My fo-frustum culling uses the dot product of the camera forward vector and the direction to a tree to skip trees outside the view. Its a pretty rough approximation. Trees can disappear at some wide angles, but I kept it because I think its a fun way to see the optimization working.</p>
+    <figure class="medium-image"><img src="resources/mediumLOD.png"><figcaption>Trees in the fog</figcaption></figure>
   </section>
 
   <section class="section" id="interaction">
-    <p class="eyebrow">04 / Interaction</p><h2>Player interaction</h2>
+    <h2>Player Interaction</h2>
     <p>You can walk around with a first person controller or turn on the camera tour. Terrain following samples the noise map to set the player's height. Tree trunks have rectangle hitboxes, and there's a world border. The camera tour ignores collision.</p>
-    <div class="controls"><div><strong>Move &amp; look</strong><span>WASD + mouse · Shift to sprint · R/F up/down</span></div><div><strong>Explore</strong><span>X terrain following · G camera tour · Z wireframe</span></div><div><strong>Other</strong><span>Q/E move light · Escape exit</span></div></div>
+    <div class="controls">
+      <div><strong>Move & look</strong><ul><li>WASD + mouse</li><li>Shift to sprint</li><li>R/F up/down</li></ul></div>
+      <div><strong>Explore</strong><ul><li>X terrain following</li><li>Z wireframe</li></ul></div>
+      <div><strong>Other</strong><ul><li>Q/E move light</li><li>Escape exit</li></ul></div>
+    </div>
   </section>
 
   <section class="section references" id="references">
-    <p class="eyebrow">Further reading</p><h2>References &amp; resources</h2>
+    <h2>External Libraries & Resources</h2>
     <ul>
       <li><a href="https://github.com/Auburn/FastNoiseLite">FastNoiseLite</a> — procedural noise used for terrain and grove placement.</li>
       <li><a href="https://www.opengl.org/">OpenGL</a> and <a href="https://www.khronos.org/opengl/wiki/OpenGL_Shading_Language">GLSL</a> — rendering and shaders.</li>
